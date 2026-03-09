@@ -1,0 +1,51 @@
+{
+  "name": "C++ Development Environment",
+  // Dockerfileの場所を指定
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  // コンテナ内で自動インストールする拡張機能
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",             // C/C++ IntelliSense, debugging
+        "ms-vscode.cpptools-extension-pack", // 拡張パック
+        "ms-vscode.cmake-tools",         // CMakeビルド管理
+        "twxs.cmake",                    // CMake 構文ハイライト
+        "usernamehw.errorlens",          // エラーをコード行に直接表示（おすすめ）
+        "jeff-hykin.better-cpp-syntax",  // C++のシンタックスハイライトを向上（おすすめ）
+        "streetsidesoftware.code-spell-checker",
+        "shardulm94.trailing-spaces",
+        "mosapride.zenkaku",
+        "codezombiech.gitignore"
+      ],
+      "settings": {
+        // --- インデントと基本エディタ設定 ---
+        "editor.tabSize": 4,             // タブ幅を4に設定
+        "editor.insertSpaces": true,     // スペースでインデント
+        "editor.detectIndentation": false, // ファイルからの自動推測を無効化（4に固定）
+
+        // 保存時の自動整形設定
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+
+        // C/C++ 固有のリンター・フォーマッタ設定
+        // Googleスタイルをベースに、インデント幅を4、右端折り返し制限をなしにカスタマイズ
+        "C_Cpp.clang_format_fallbackStyle": "{ BasedOnStyle: Google, IndentWidth: 4, ColumnLimit: 0 }",
+        "C_Cpp.intelliSenseEngine": "default",
+        "C_Cpp.errorSquiggles": "Enabled",
+
+        // 保存時に末尾の空白削除と改行挿入
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+
+        // CMake の自動設定（コンテナ起動時に便利）
+        "cmake.configureOnOpen": true
+      }
+    }
+  },
+
+  // コンテナを抜けた後も削除されないように非ルートユーザーを指定（推奨設定）
+  "remoteUser": "vscode"
+}
